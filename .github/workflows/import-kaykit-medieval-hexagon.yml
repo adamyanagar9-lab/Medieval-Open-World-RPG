@@ -33,14 +33,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ROOT="$(find /tmp/kaykit/unpacked -type d -path '*/addons/kaykit_medieval_hexagon_pack/Assets' -print -quit)"
-          LICENSE="$(find /tmp/kaykit/unpacked -type f -path '*/addons/kaykit_medieval_hexagon_pack/LICENSE.txt' -print -quit)"
+          echo "Archive folders containing KayKit:"
+          find /tmp/kaykit/unpacked -type d | grep -i kaykit | head -40 || true
+
+          ROOT="$(find /tmp/kaykit/unpacked -type d -iname 'Assets' -print | grep -i kaykit | head -n 1 || true)"
+          LICENSE="$(find /tmp/kaykit/unpacked -type f -iname 'LICENSE.txt' -print | grep -i kaykit | head -n 1 || true)"
           if [[ -z "$ROOT" || -z "$LICENSE" ]]; then
-            echo "Expected KayKit asset folder or pack license was not found." >&2
+            echo "Expected KayKit asset folder or pack license was not found."
+            echo "License files found:"
+            find /tmp/kaykit/unpacked -type f -iname '*license*' -print | head -40 || true
+            echo "Asset folders found:"
+            find /tmp/kaykit/unpacked -type d -iname 'Assets' -print | head -40 || true
             exit 1
           fi
-          if ! grep -Eiq 'Creative Commons Zero|CC0' "$LICENSE"; then
-            echo "The downloaded archive did not contain the expected CC0 license." >&2
+          if ! grep -Eiq 'Creative Commons Zero|CC0|public domain' "$LICENSE"; then
+            echo "The downloaded archive did not contain the expected CC0 license."
+            cat "$LICENSE"
             exit 1
           fi
 
@@ -48,9 +56,10 @@ jobs:
           mkdir -p "$DEST"
           cp "$LICENSE" "$DEST/LICENSE.txt"
           FBX_DIR="$(find "$ROOT" -maxdepth 1 -type d -iname 'fbx' -print -quit)"
-          TEXTURES_DIR="$(find "$ROOT" -maxdepth 1 -type d -iname 'textures' -print -quit)"
+          TEXTURES_DIR="$(find "$ROOT" -maxdepth 2 -type d -iname 'textures' -print -quit)"
           if [[ -z "$FBX_DIR" ]]; then
-            echo "FBX model folder was not found in the official archive." >&2
+            echo "FBX model folder was not found. Asset root: $ROOT"
+            find "$ROOT" -maxdepth 2 -type d -print
             exit 1
           fi
           cp -a "$FBX_DIR" "$DEST/FBX"
@@ -62,11 +71,11 @@ jobs:
           FILE_COUNT="$(find "$DEST" -type f | wc -l | tr -d ' ')"
           MODEL_COUNT="$(find "$DEST/FBX" -type f -iname '*.fbx' | wc -l | tr -d ' ')"
           if [[ "$MODEL_COUNT" -eq 0 ]]; then
-            echo "No FBX model files were found after extraction." >&2
+            echo "No FBX model files were found after extraction."
             exit 1
           fi
           if find "$DEST" -type f -size +95M | grep -q .; then
-            echo "An imported file exceeds GitHub's safe per-file size threshold." >&2
+            echo "An imported file exceeds GitHub's safe per-file size threshold."
             exit 1
           fi
 
@@ -75,7 +84,7 @@ jobs:
             echo
             echo "- Source: https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0"
             echo "- Download: official upstream main-branch ZIP"
-            echo "- License: CC0, verified from the LICENSE.txt inside the downloaded archive; retained alongside the assets."
+            echo "- License: CC0, verified from LICENSE.txt inside the downloaded archive; retained alongside the assets."
             echo "- Imported format: FBX models and source textures."
             echo "- FBX model files: $MODEL_COUNT"
             echo "- Total imported files, including license and source checksum: $FILE_COUNT"
