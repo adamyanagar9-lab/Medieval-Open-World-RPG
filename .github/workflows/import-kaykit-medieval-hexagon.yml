@@ -29,25 +29,18 @@ jobs:
           sha256sum /tmp/kaykit/source.zip | tee /tmp/kaykit/SOURCE_SHA256.txt
           unzip -q /tmp/kaykit/source.zip -d /tmp/kaykit/unpacked
 
-      - name: Verify license and import Roblox-ready FBX models
+      - name: Verify license and import model files
         shell: bash
         run: |
           set -euo pipefail
-          echo "Archive folders containing KayKit:"
-          find /tmp/kaykit/unpacked -type d | grep -i kaykit | head -40 || true
-
-          ROOT="$(find /tmp/kaykit/unpacked -type d -iname 'Assets' -print | grep -i kaykit | head -n 1 || true)"
-          LICENSE="$(find /tmp/kaykit/unpacked -type f -iname 'LICENSE.txt' -print | grep -i kaykit | head -n 1 || true)"
-          if [[ -z "$ROOT" || -z "$LICENSE" ]]; then
-            echo "Expected KayKit asset folder or pack license was not found."
-            echo "License files found:"
-            find /tmp/kaykit/unpacked -type f -iname '*license*' -print | head -40 || true
-            echo "Asset folders found:"
-            find /tmp/kaykit/unpacked -type d -iname 'Assets' -print | head -40 || true
+          LICENSE="$(find /tmp/kaykit/unpacked -type f -iname 'LICENSE.txt' -print -quit)"
+          if [[ -z "$LICENSE" ]]; then
+            echo "No LICENSE.txt was found in the official archive."
+            find /tmp/kaykit/unpacked -maxdepth 5 -type f -iname '*license*' -print
             exit 1
           fi
-          if ! grep -Eiq 'Creative Commons Zero|CC0|public domain' "$LICENSE"; then
-            echo "The downloaded archive did not contain the expected CC0 license."
+          if ! grep -Eiq 'Creative Commons Zero|CC0|creativecommons.org/publicdomain/zero' "$LICENSE"; then
+            echo "The archive license did not verify as CC0:"
             cat "$LICENSE"
             exit 1
           fi
@@ -55,23 +48,41 @@ jobs:
           DEST="Assets/Imported/KayKit-Medieval-Hexagon"
           mkdir -p "$DEST"
           cp "$LICENSE" "$DEST/LICENSE.txt"
-          FBX_DIR="$(find "$ROOT" -maxdepth 1 -type d -iname 'fbx' -print -quit)"
-          TEXTURES_DIR="$(find "$ROOT" -maxdepth 2 -type d -iname 'textures' -print -quit)"
-          if [[ -z "$FBX_DIR" ]]; then
-            echo "FBX model folder was not found. Asset root: $ROOT"
-            find "$ROOT" -maxdepth 2 -type d -print
-            exit 1
-          fi
-          cp -a "$FBX_DIR" "$DEST/FBX"
-          if [[ -n "$TEXTURES_DIR" ]]; then
-            cp -a "$TEXTURES_DIR" "$DEST/Textures"
-          fi
           cp /tmp/kaykit/SOURCE_SHA256.txt "$DEST/SOURCE_SHA256.txt"
 
-          FILE_COUNT="$(find "$DEST" -type f | wc -l | tr -d ' ')"
-          MODEL_COUNT="$(find "$DEST/FBX" -type f -iname '*.fbx' | wc -l | tr -d ' ')"
+          MODEL_COUNT=0
+          FORMAT_DIRS=()
+          while IFS= read -r -d '' DIR; do
+            FORMAT_DIRS+=("$DIR")
+          done < <(find /tmp/kaykit/unpacked -type d \( -iname 'fbx' -o -iname 'gltf' -o -iname 'obj' \) -print0)
+
+          if [[ "${#FORMAT_DIRS[@]}" -eq 0 ]]; then
+            echo "No FBX, glTF, or OBJ model directories were found."
+            find /tmp/kaykit/unpacked -maxdepth 7 -type d -print | head -200
+            exit 1
+          fi
+
+          for DIR in "${FORMAT_DIRS[@]}"; do
+            FORMAT="$(basename "$DIR" | tr '[:upper:]' '[:lower:]')"
+            TARGET="$DEST/${FORMAT^^}"
+            mkdir -p "$TARGET"
+            cp -a "$DIR/." "$TARGET/"
+          done
+
+          TEXTURE_DIRS=()
+          while IFS= read -r -d '' DIR; do
+            TEXTURE_DIRS+=("$DIR")
+          done < <(find /tmp/kaykit/unpacked -type d -iname 'textures' -print0)
+          if [[ "${#TEXTURE_DIRS[@]}" -gt 0 ]]; then
+            mkdir -p "$DEST/Textures"
+            for DIR in "${TEXTURE_DIRS[@]}"; do
+              cp -a "$DIR/." "$DEST/Textures/"
+            done
+          fi
+
+          MODEL_COUNT="$(find "$DEST" -type f \( -iname '*.fbx' -o -iname '*.gltf' -o -iname '*.glb' -o -iname '*.obj' \) | wc -l | tr -d ' ')"
           if [[ "$MODEL_COUNT" -eq 0 ]]; then
-            echo "No FBX model files were found after extraction."
+            echo "Model directories were found but contained no supported model files."
             exit 1
           fi
           if find "$DEST" -type f -size +95M | grep -q .; then
@@ -85,12 +96,11 @@ jobs:
             echo "- Source: https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0"
             echo "- Download: official upstream main-branch ZIP"
             echo "- License: CC0, verified from LICENSE.txt inside the downloaded archive; retained alongside the assets."
-            echo "- Imported format: FBX models and source textures."
-            echo "- FBX model files: $MODEL_COUNT"
-            echo "- Total imported files, including license and source checksum: $FILE_COUNT"
+            echo "- Imported formats: FBX, glTF, and OBJ directories found in the source archive; source textures retained."
+            echo "- Model files: $MODEL_COUNT"
             echo "- Source archive SHA-256: $(cut -d ' ' -f 1 /tmp/kaykit/SOURCE_SHA256.txt)"
             echo
-            echo "Models are staged for Roblox Studio import. They have not been opened or tested in Roblox Studio in this workflow."
+            echo "Files are staged for Roblox Studio import. They have not been opened or tested in Roblox Studio in this workflow."
           } > "$DEST/IMPORT_REPORT.md"
 
           find "$DEST" -type f -printf '%P\t%s bytes\n' | sort > "$DEST/FILE_INVENTORY.tsv"
@@ -106,5 +116,5 @@ jobs:
             echo "No asset changes to commit."
             exit 0
           fi
-          git commit -m "Import KayKit Medieval Hexagon FBX assets"
+          git commit -m "Import KayKit Medieval Hexagon model assets"
           git push origin HEAD:main
