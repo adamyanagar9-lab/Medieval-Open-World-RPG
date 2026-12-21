@@ -1,0 +1,101 @@
+name: Import KayKit Medieval Hexagon Assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-kaykit-medieval-hexagon
+  cancel-in-progress: false
+
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out RPG repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download official KayKit source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kaykit
+          curl --fail --location --retry 3 --output /tmp/kaykit/source.zip \
+            https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0/archive/refs/heads/main.zip
+          sha256sum /tmp/kaykit/source.zip | tee /tmp/kaykit/SOURCE_SHA256.txt
+          unzip -q /tmp/kaykit/source.zip -d /tmp/kaykit/unpacked
+
+      - name: Verify license and import Roblox-ready FBX models
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$(find /tmp/kaykit/unpacked -type d -path '*/addons/kaykit_medieval_hexagon_pack/Assets' -print -quit)"
+          LICENSE="$(find /tmp/kaykit/unpacked -type f -path '*/addons/kaykit_medieval_hexagon_pack/LICENSE.txt' -print -quit)"
+          if [[ -z "$ROOT" || -z "$LICENSE" ]]; then
+            echo "Expected KayKit asset folder or pack license was not found." >&2
+            exit 1
+          fi
+          if ! grep -Eiq 'Creative Commons Zero|CC0' "$LICENSE"; then
+            echo "The downloaded archive did not contain the expected CC0 license." >&2
+            exit 1
+          fi
+
+          DEST="Assets/Imported/KayKit-Medieval-Hexagon"
+          mkdir -p "$DEST"
+          cp "$LICENSE" "$DEST/LICENSE.txt"
+          FBX_DIR="$(find "$ROOT" -maxdepth 1 -type d -iname 'fbx' -print -quit)"
+          TEXTURES_DIR="$(find "$ROOT" -maxdepth 1 -type d -iname 'textures' -print -quit)"
+          if [[ -z "$FBX_DIR" ]]; then
+            echo "FBX model folder was not found in the official archive." >&2
+            exit 1
+          fi
+          cp -a "$FBX_DIR" "$DEST/FBX"
+          if [[ -n "$TEXTURES_DIR" ]]; then
+            cp -a "$TEXTURES_DIR" "$DEST/Textures"
+          fi
+          cp /tmp/kaykit/SOURCE_SHA256.txt "$DEST/SOURCE_SHA256.txt"
+
+          FILE_COUNT="$(find "$DEST" -type f | wc -l | tr -d ' ')"
+          MODEL_COUNT="$(find "$DEST/FBX" -type f -iname '*.fbx' | wc -l | tr -d ' ')"
+          if [[ "$MODEL_COUNT" -eq 0 ]]; then
+            echo "No FBX model files were found after extraction." >&2
+            exit 1
+          fi
+          if find "$DEST" -type f -size +95M | grep -q .; then
+            echo "An imported file exceeds GitHub's safe per-file size threshold." >&2
+            exit 1
+          fi
+
+          {
+            echo "# KayKit Medieval Hexagon — Import Report"
+            echo
+            echo "- Source: https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0"
+            echo "- Download: official upstream main-branch ZIP"
+            echo "- License: CC0, verified from the LICENSE.txt inside the downloaded archive; retained alongside the assets."
+            echo "- Imported format: FBX models and source textures."
+            echo "- FBX model files: $MODEL_COUNT"
+            echo "- Total imported files, including license and source checksum: $FILE_COUNT"
+            echo "- Source archive SHA-256: $(cut -d ' ' -f 1 /tmp/kaykit/SOURCE_SHA256.txt)"
+            echo
+            echo "Models are staged for Roblox Studio import. They have not been opened or tested in Roblox Studio in this workflow."
+          } > "$DEST/IMPORT_REPORT.md"
+
+          find "$DEST" -type f -printf '%P\t%s bytes\n' | sort > "$DEST/FILE_INVENTORY.tsv"
+
+      - name: Commit imported assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Assets/Imported/KayKit-Medieval-Hexagon
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Import KayKit Medieval Hexagon FBX assets"
+          git push origin HEAD:main
