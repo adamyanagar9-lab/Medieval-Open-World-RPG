@@ -1,42 +1,62 @@
 # Free Medieval Fantasy 3D Asset Catalog
 
-Goal: reuse high-quality existing meshes so the team does not remake ordinary trees, rocks, roads, rivers, buildings, and props. This is a source catalog; the first setup commit does not yet contain the binary model files. Import from the creator's official source and record each imported file in `ASSET_MANIFEST.csv`.
+This catalog tracks creator-hosted assets suitable for our bright, stylized medieval-fantasy Roblox RPG. Only the genuinely free tiers are in scope. Paid extras and source-file tiers are not required and must never be downloaded or purchased for this project.
 
-## Recommended first imports
+**Important status:** this repository currently contains source references and import tooling, not the binary model packs themselves. A pack is not considered imported until its archive has been downloaded, its exact license/readme has been checked, and its files have been inventoried in `ASSET_MANIFEST.csv`.
 
-### 1. KayKit — Medieval Hexagon Pack (CC0)
+## 1. KayKit — Medieval Hexagon Pack (free tier)
+
 - Official source repository: https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0
-- Creator page/download: https://kaylousberg.itch.io/kaykit-medieval-hexagon
-- Contents: 200+ stylized medieval tiles, buildings, props, nature, roads, rivers, coast/water tiles, walls, hills, mountains, and settlement pieces. Includes FBX/GLTF/OBJ formats according to the pack documentation.
-- License: CC0 1.0 Universal, verified in the pack's `LICENSE.txt`. Commercial use is permitted under CC0; optional creator credit is appreciated.
-- Best use: quick kingdom blockout, village/castle modules, paths, water/river tiles, trees, rocks, and props.
+- Creator download page: https://kaylousberg.itch.io/kaykit-medieval-hexagon
+- Free download size shown by the creator: 33 MB.
+- Creator describes the free pack as 200+ stylized low-poly models.
+- Formats listed by the creator: FBX and GLTF.
+- License: CC0 1.0 Universal; verify and retain the `LICENSE.txt` from the exact downloaded archive.
+- Useful categories: modular environment tiles, roads, water/river/coast pieces, buildings, landscape pieces, and general environment props.
+- Roblox suitability: creator explicitly lists Roblox compatibility; still test a small sample for scale, pivots, textures, collision, and mobile rendering before bulk import.
+- Paid Extra and Source tiers are out of scope.
 
-### 2. KayKit — Forest Nature Pack (CC0)
-- Creator page: https://kaylousberg.itch.io/kaykit-forest
-- Creator asset page: https://kaylousberg.com/game-assets/forest-nature-pack
-- Contents: free tier includes 100+ models such as trees, rocks, bushes, and grass; expanded paid tier is not required for this kit.
-- License: creator states CC0; re-check the exact downloaded tier and included license file.
-- Best use: forest variety, foliage, rocks, undergrowth, and natural set dressing.
+## 2. KayKit — Forest Nature Pack (free tier)
 
-### 3. Avramania — Free Low-Poly Medieval Collection (CC0)
-- Official download page: https://avramania.itch.io/free-collection
-- Contents: 215 models across nature/terrain, stream, paths, flowers, village building modules, castle/siege structures, interiors, furniture, props, tools, and fencing.
-- License: creator labels the collection CC0. Keep the pack's included license/readme with the downloaded files.
-- Best use: extra settlement detail, interiors, stream/path alternatives, furniture, and medieval props.
+- Creator download page: https://kaylousberg.itch.io/kaykit-forest
+- Creator information: https://kaylousberg.com/game-assets/forest-nature-pack
+- Free download size shown by the creator: 6.1 MB.
+- Free tier: 100+ models covering trees, rocks, bushes, and grass.
+- Formats listed by the creator: FBX, GLTF, and OBJ.
+- License: CC0 1.0 Universal, as stated by the creator; retain the exact license/readme included with the downloaded archive.
+- Roblox suitability: creator describes the models as low-poly optimized and compatible with Roblox; test representative models before bulk import.
+- Paid Extra and Source tiers are out of scope.
 
-## Import priority
-1. KayKit Medieval Hexagon: roads, river/water tiles, village/castle modules, trees, rocks.
-2. KayKit Forest Nature free tier: tree and foliage variety.
-3. Avramania collection: props, interiors, stream/path alternatives and architectural variety.
+## 3. Avramania — Free Low-Poly Medieval Collection
 
-## Roblox import checklist
-- Download only from the creator's official page or official source repository.
-- Verify the license file in the exact archive downloaded.
-- Inspect the mesh in a 3D viewer before importing; confirm scale, pivot, normals, UVs, and texture references.
-- Import a small representative sample into Studio first.
-- Check mesh/texture limits, collisions, materials, and mobile performance.
-- Create Roblox-optimized variants only after preserving the original source.
-- Add every imported asset to `ASSET_MANIFEST.csv`.
+- Creator download page: https://avramania.itch.io/free-collection
+- Creator profile: https://avramania.itch.io/
+- The creator describes the collection as a free CC0 collection with glTF and FBX files. The creator's current public descriptions show differing model totals, so do not rely on a headline count.
+- Before import, inspect the exact archive's readme/license and inventory the actual files. Do not include any paid-tier content.
+- Keep creator/source notes with the archive and record the exact imported filenames in the manifest.
 
-## Important
-“Free” does not mean unlimited, and not every tier of a pack is free. Do not download paid extras, redistribute packs outside their license, or publish unmodified asset packs as a standalone product. Keep the source and license alongside imported content.
+## Import order
+
+1. KayKit Medieval Hexagon free tier: establish a cohesive set of modular environment pieces.
+2. KayKit Forest Nature free tier: add natural variety for later world construction.
+3. Avramania free collection: inspect the exact free archive and add only verified, compatible environment and general-purpose props.
+
+## Roblox import and mobile QA checklist
+
+- Keep the original downloaded archive and its license/readme unchanged.
+- Record creator, source URL, exact pack/tier, license, archive filename, and imported filenames in `ASSET_MANIFEST.csv`.
+- Inspect representative models before bulk import.
+- Check scale, pivot/origin, normals, UVs, texture references, collision geometry, and mesh complexity.
+- Prefer shared textures/materials and reusable modular pieces.
+- Create optimized Roblox variants only after preserving the source originals.
+- Test a small representative sample in Roblox Studio before importing the entire pack.
+- Do not place assets into the final game world until the user supplies the world map.
+
+## License and cost guardrails
+
+- Use creator-hosted official sources only.
+- Free tier means the creator explicitly provides a free download; it does not mean every tier is free.
+- Never download paid Extra/Source tiers or bypass a payment gate.
+- Keep the license/readme beside each downloaded pack.
+- Do not repackage or sell unmodified asset packs as standalone products.
+- If the exact archive license cannot be verified, quarantine the archive and do not import it.
