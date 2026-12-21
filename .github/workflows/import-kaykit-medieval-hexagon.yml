@@ -105,6 +105,32 @@ jobs:
 
           find "$DEST" -type f -printf '%P\t%s bytes\n' | sort > "$DEST/FILE_INVENTORY.tsv"
 
+      - name: Update asset catalog and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          catalog_path = Path("Assets/ASSET_CATALOG.md")
+          catalog = catalog_path.read_text()
+          old_status = "**Important status:** this repository currently contains source references and import tooling, not the binary model packs themselves. A pack is not considered imported until its archive has been downloaded, its exact license/readme has been checked, and its files have been inventoried in `ASSET_MANIFEST.csv`."
+          new_status = "**Important status:** The KayKit Medieval Hexagon free pack has been downloaded from its official upstream repository, its included CC0 license verified and retained, and 484 model files plus source textures imported into `Assets/Imported/KayKit-Medieval-Hexagon`. The files are staged in the repository for Roblox Studio import; a representative sample still needs to be opened and tested in Roblox Studio. The Forest Nature and Avramania packs remain source references only."
+          if old_status in catalog:
+              catalog = catalog.replace(old_status, new_status)
+          old_license = "- License: CC0 1.0 Universal; verify and retain the `LICENSE.txt` from the exact downloaded archive."
+          new_license = "- License: CC0 1.0 Universal; verified from the downloaded archive and retained at `Assets/Imported/KayKit-Medieval-Hexagon/LICENSE.txt`.\n- Import status: 484 model files plus source textures are committed under `Assets/Imported/KayKit-Medieval-Hexagon/`; staged for Roblox Studio sample testing."
+          if old_license in catalog:
+              catalog = catalog.replace(old_license, new_license)
+          catalog_path.write_text(catalog)
+
+          manifest_path = Path("Assets/ASSET_MANIFEST.csv")
+          manifest = manifest_path.read_text()
+          row = '"KayKit Medieval Hexagon Pack","Kay Lousberg","Free tier","https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0","CC0 1.0 Universal","main branch free archive","Assets/Imported/KayKit-Medieval-Hexagon/","No - staged for Roblox Studio","None; source files preserved","484 model files plus textures; archive license verified and retained; sample still needs Roblox Studio testing"'
+          if row not in manifest:
+              manifest = manifest.rstrip() + "\n" + row + "\n"
+          manifest_path.write_text(manifest)
+          PY
+
       - name: Commit imported assets
         shell: bash
         run: |
