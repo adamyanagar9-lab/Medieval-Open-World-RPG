@@ -2,7 +2,7 @@
 
 This catalog tracks creator-hosted assets suitable for our bright, stylized medieval-fantasy Roblox RPG. Only the genuinely free tiers are in scope. Paid extras and source-file tiers are not required and must never be downloaded or purchased for this project.
 
-**Important status:** this repository currently contains source references and import tooling, not the binary model packs themselves. A pack is not considered imported until its archive has been downloaded, its exact license/readme has been checked, and its files have been inventoried in `ASSET_MANIFEST.csv`.
+**Important status:** The KayKit Medieval Hexagon free pack has been downloaded from its official upstream repository, its included CC0 license verified and retained, and 484 model files plus source textures imported into `Assets/Imported/KayKit-Medieval-Hexagon`. The files are staged in the repository for Roblox Studio import; a representative sample still needs to be opened and tested in Roblox Studio. The Forest Nature and Avramania packs remain source references only.
 
 ## 1. KayKit — Medieval Hexagon Pack (free tier)
 
@@ -11,7 +11,8 @@ This catalog tracks creator-hosted assets suitable for our bright, stylized medi
 - Free download size shown by the creator: 33 MB.
 - Creator describes the free pack as 200+ stylized low-poly models.
 - Formats listed by the creator: FBX and GLTF.
-- License: CC0 1.0 Universal; verify and retain the `LICENSE.txt` from the exact downloaded archive.
+- License: CC0 1.0 Universal; verified from the downloaded archive and retained at `Assets/Imported/KayKit-Medieval-Hexagon/LICENSE.txt`.
+- Import status: 484 model files plus source textures are committed under `Assets/Imported/KayKit-Medieval-Hexagon/`; staged for Roblox Studio sample testing.
 - Useful categories: modular environment tiles, roads, water/river/coast pieces, buildings, landscape pieces, and general environment props.
 - Roblox suitability: creator explicitly lists Roblox compatibility; still test a small sample for scale, pivots, textures, collision, and mobile rendering before bulk import.
 - Paid Extra and Source tiers are out of scope.
