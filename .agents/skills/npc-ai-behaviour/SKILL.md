@@ -49,7 +49,7 @@ Before working on NPCs:
 
 ## Navigation and scheduling
 - Use Roblox PathfindingService for navigation where appropriate; do not assume a path request always succeeds.
-- Handle blocked paths, partial paths, moving obstacles, jump requirements, and failed waypoint progression.
+- Handle blocked paths, unsuccessful path results (including `Enum.PathStatus.NoPath`), moving obstacles, jump requirements, and waypoint progression that fails to reach the intended destination. Do not assume Roblox exposes a `Partial` path-status enum; verify the final waypoint against the intended destination and use bounded recovery.
 - Recompute paths only when needed. Add cooldowns, retry limits, and fallback destinations to prevent pathfinding churn.
 - Use path costs and tagged traversal areas to discourage routes through restricted, decorative, or unsafe spaces.
 - Schedule decisions should be event-driven or ticked at a controlled cadence, not recalculated every frame.

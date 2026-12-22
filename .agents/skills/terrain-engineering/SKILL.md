@@ -64,6 +64,7 @@ Use supported Enum.Material values and verify availability in the target Studio 
 
 Relevant native APIs include Workspace.Terrain, FillBlock(), FillBall(), FillRegion(), ReadVoxels(), and WriteVoxels().
 
+- For `ReadVoxels()` and `WriteVoxels()`, use Roblox Terrain's 4-stud voxel resolution and ensure the Region3 bounds align to the 4-stud voxel grid; validate the returned/written array dimensions against the region. Confirm the current API signature in the target Studio version before writing.
 - Choose the API that matches the operation and understand its voxel alignment and region requirements.
 - Use FillBall() only for intentional rounded forms or controlled sub-operations; never build an entire mountain range from repeated visible spheres.
 - Validate region bounds and voxel dimensions before WriteVoxels().

@@ -10,7 +10,7 @@ Design and implement a reliable, server-authoritative inventory system for the m
 
 ## Core architecture
 - Keep item definitions separate from player-owned item instances.
-- Give every item a stable, unique string ID; store display name, description, category, stack limit, weight (if used), icon reference, rarity (if used), and permitted actions in a central item registry.
+- Give every item definition a stable `itemDefinitionId`; store display name, description, category, stack limit, weight (if used), icon reference, rarity (if used), and permitted actions in a central item registry. Use a separate unique `instanceId` only for owned items that need individual state or identity. Stackable quantities should normally store a definition ID plus count, not a unique ID per unit.
 - Store player inventory as server-owned data. The client may request actions but must never decide ownership, quantity, price, equipment validity, or item effects.
 - Separate inventory logic into small services/modules: ItemRegistry, InventoryService, EquipmentService, PickupService, StorageService, and persistence adapter.
 - Use typed, validated request/response contracts through RemoteEvents/RemoteFunctions in ReplicatedStorage. Validate every request on the server and rate-limit repeated requests.

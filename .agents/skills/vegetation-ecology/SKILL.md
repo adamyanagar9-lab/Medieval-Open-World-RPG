@@ -56,7 +56,7 @@ Profiles are rules, not permission to alter the approved biome map.
 - Build reusable placement modules driven by biome data and terrain queries.
 - Use raycasts or terrain sampling to validate ground contact, slope, material, and water proximity.
 - Keep model pivots consistent and correct orientation before bulk placement.
-- Use CollectionService tags or equivalent metadata to classify vegetation for management and streaming.
+- Use CollectionService tags or equivalent metadata to classify vegetation for management and region/cell processing. Tags do not configure streaming by themselves; configure `StreamingEnabled` and model/region streaming behavior separately.
 - Make generation idempotent: rerunning a build must update or replace its generated output rather than duplicate instances.
 - Separate source asset metadata, placement rules, and generated instances.
 - Respect StreamingEnabled and divide large vegetation systems into manageable region/cell batches.

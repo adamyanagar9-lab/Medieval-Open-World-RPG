@@ -24,7 +24,7 @@ Search `Assets/ASSET_CATALOG.md` and `Assets/ASSET_MANIFEST.csv` first. Do not m
 7. Add the asset to the manifest and catalog with an in-game preview/status.
 
 ## Art direction
-Bright medieval fantasy with warm timber, pale stone, saturated but controlled kingdom colors, lush greens, clear water, and readable silhouettes. Avoid mixing incompatible low-poly and realistic styles in one region.
+Follow `Documentation/ART_DIRECTION.md` as the canonical palette and composition reference. Use the project's established Slavic-inspired architecture and asset language where supported by approved references, while retaining the bright, inviting medieval-fantasy palette described by the canonical document. This skill owns asset discovery, licensing, provenance, import, cataloguing, and optimization; placement and domain-specific construction belong to the relevant world/architecture specialist skills. Avoid mixing incompatible low-poly and realistic styles in one region.
 
 ## Mobile optimization
 Prefer shared atlases, reusable meshes, limited material slots, sensible LOD/distance behavior, and restrained particle counts. Check visual quality on a lower-end mobile device before bulk placement.

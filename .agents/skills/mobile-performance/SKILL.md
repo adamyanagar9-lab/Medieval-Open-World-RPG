@@ -6,7 +6,7 @@ description: Use when optimizing Roblox worlds and systems for Android/iOS, lowe
 # Mobile Performance
 
 ## Profile before optimizing
-Capture a baseline with the available Roblox performance tools. Record device, scene, player count, quality level, and observed frame behavior.
+Capture a repeatable baseline with the available Roblox performance tools. Record device/model, OS, scene or region, player count, quality level, test duration, camera/location, and observed frame-time/FPS, memory, rendering, and network indicators where available. Compare before/after runs using the same route, camera, duration, and settings. If a physical device or metric is unavailable, mark it NOT RUN/NOT MEASURED rather than estimating it as a result.
 
 ## World budgets
 - Prefer reusable meshes and shared materials over thousands of unique Parts/materials.

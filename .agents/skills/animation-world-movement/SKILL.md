@@ -23,9 +23,9 @@ Make the medieval world feel inhabited and responsive without turning every obje
 
 ## Environmental movement
 ### Foliage and wind
-- Use `Workspace.GlobalWind` where appropriate and keep wind strength consistent with the weather system.
+- Use `Workspace.GlobalWind` where appropriate and keep wind strength consistent with the shared environment/weather state. `GlobalWind` does not automatically sway arbitrary static MeshParts or Models; implement motion explicitly.
 - For static tree and bush meshes, use lightweight, bounded motion only when the model can move without visibly separating roots, trunks, or attached parts.
-- Prefer small pivot-based sway or a carefully controlled shader/texture approach where supported. Do not use physics constraints on hundreds of decorative plants.
+- Prefer small pivot-based sway on a verified model hierarchy, or a compatible rig/bone-driven approach when the asset supports it. Roblox does not expose general-purpose custom shader authoring for ordinary MeshParts; do not imply that a custom shader is a routine option. Do not use physics constraints on hundreds of decorative plants.
 - Vary phase and amplitude by plant size and exposure. Keep dense foliage movement subtle.
 - Provide a reduced-effects setting and avoid per-frame work for distant or off-screen vegetation.
 

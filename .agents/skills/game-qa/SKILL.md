@@ -12,12 +12,13 @@ description: Use for reproducing bugs, testing Roblox features, validating multi
 - Runtime: Roblox Studio playtest, including server/client mode for networked features.
 - Device: mobile input, UI scaling, memory/performance, and thermal behavior when hardware is available.
 
-## Minimum scenarios
-- First join, normal play, respawn, leave/rejoin, second run, and reconnect.
-- Invalid, malformed, oversized, repeated, and out-of-range remote requests.
-- Data save/load failure and shutdown paths where relevant.
-- Two-player interactions for shared state and replication.
-- Low-end mobile camera, touch controls, UI scale, and streaming.
+## Applicable scenarios
+Select scenarios that exercise the changed feature and its dependencies; do not run irrelevant scenarios for a documentation-only or isolated change. Record N/A with a reason when a listed scenario does not apply.
+- First join, normal play, respawn, leave/rejoin, second run, and reconnect when lifecycle/state is affected.
+- Invalid, malformed, oversized, repeated, and out-of-range remote requests when remotes or client/server boundaries are affected.
+- Data save/load failure and shutdown paths when persistence is affected.
+- Two-player interactions for shared state and replication when multiplayer state is affected.
+- Low-end mobile camera, touch controls, UI scale, and streaming when mobile/player-facing behavior is affected.
 
 ## Bug report format
 Steps to reproduce; expected result; actual result; environment; logs; severity; suspected owner; fix; regression test.
