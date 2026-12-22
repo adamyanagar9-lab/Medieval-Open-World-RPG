@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "provisional-concept-layout",
+  "coordinateSystem": {
+    "north": "+Z",
+    "east": "+X",
+    "elevation": "Y",
+    "planningBounds": { "minX": 0, "maxX": 1000, "minZ": 0, "maxZ": 1000 },
+    "robloxStudScale": null,
+    "note": "Normalized planning coordinates only. Do not convert to Roblox studs until world scale and measured map layout are approved."
+  },
+  "regions": [
+    { "id": "frostpeak", "name": "Frostpeak Mountains", "position": "far-north", "biome": "snowy-alpine", "status": "provisional" },
+    { "id": "icewind-cliffs", "name": "Icewind Cliffs", "position": "northwest-coast", "biome": "cold-cliff-coast", "status": "provisional" },
+    { "id": "eldermist", "name": "Eldermist Forest", "position": "west", "biome": "temperate-forest", "status": "provisional" },
+    { "id": "silvercrest", "name": "Silvercrest Kingdom", "position": "central-heartland", "biome": "temperate-heartland", "politicalRole": "one-dominant-kingdom", "status": "provisional" },
+    { "id": "stonehollow", "name": "Stonehollow Highlands", "position": "east", "biome": "rocky-highlands", "status": "provisional" },
+    { "id": "stormpeak-city", "name": "Stormpeak City", "position": "east-or-northeast-urban-region", "category": "major-city", "politicalStatus": "undecided", "status": "provisional" },
+    { "id": "moonshade", "name": "Moonshade Marshes", "position": "south-or-southeast-lowlands", "biome": "wetlands", "status": "provisional" },
+    { "id": "ravenbrook", "name": "Ravenbrook", "position": "southwest-coast", "category": "coastal-trading-town", "status": "provisional" },
+    { "id": "dawnridge", "name": "Dawnridge", "position": "southern-interior", "biome": "transitional-hills", "status": "provisional" },
+    { "id": "sunspire", "name": "Sunspire Desert", "position": "southeast", "biome": "arid-desert", "status": "provisional" }
+  ],
+  "hydrology": {
+    "rivers": [],
+    "lakes": [],
+    "note": "No river or lake routes have been approved yet. Define connected source-to-outlet paths during map measurement."
+  },
+  "roads": [],
+  "settlements": [],
+  "landmarks": [],
+  "generation": {
+    "seed": 42022,
+    "generatorVersion": "not-created",
+    "deterministic": true
+  }
+}
