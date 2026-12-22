@@ -1,36 +1,20 @@
 # Asset Library Status
 
-Last checked: 2026-12-21
+Last checked: 2026-12-22
 
-## Repository state
+## Approved asset source
 
-- [x] Asset source catalog exists.
-- [x] Asset manifest exists.
-- [x] KayKit Medieval Hexagon source fetch script exists.
-- [x] Public creator pages and license statements reviewed for the listed free tiers.
-- [ ] Binary asset archives downloaded into this repository/workspace.
-- [ ] Exact archive license files checked and retained.
-- [ ] Individual model files inventoried in `Assets/ASSET_MANIFEST.csv`.
-- [ ] Representative models imported into Roblox Studio and tested.
-- [ ] Mobile performance checks completed.
+- [x] EmaceArt Slavic Medieval Village / Free Fantasy Medieval Houses and Props Pack identified as the approved visual asset source.
+- [x] Project owner reports direct creator permission to include the supplied GLB and texture files in this public repository.
+- [x] Supplied archive inventory inspected: 225 GLB models and 10 texture archive entries.
+- [ ] Verify exact source files currently present under `Assets/Imported/EmaceArt-Slavic-Village/`.
+- [ ] Import representative models into Roblox Studio and validate scale, pivots, materials, collision, and mesh complexity.
+- [ ] Complete mobile rendering and performance checks.
 
-## Current verified free-tier references
+## Guardrails
 
-| Pack | Free tier | Creator-stated contents | License statement | Local import status |
-|---|---:|---|---|---|
-| KayKit Medieval Hexagon | 33 MB | 200+ low-poly models | CC0 1.0 | Not downloaded |
-| KayKit Forest Nature | 6.1 MB | 100+ nature models | CC0 1.0 | Not downloaded |
-| Avramania Free Collection | Free download | Medieval environment/general-purpose models; exact archive inventory still to verify | Creator states CC0 | Not downloaded |
-
-Paid tiers are intentionally excluded. The model counts above describe creator listings, not a count of files already present in this repository.
-
-## Next safe execution steps
-
-1. Download only the free tier from each creator's official page or official source repository.
-2. Preserve each original archive and its included license/readme.
-3. Inspect archive contents and record actual model filenames and formats.
-4. Import a small representative sample into Roblox Studio.
-5. Only after sample validation, prepare the rest of the free-tier assets.
-6. Do not design or populate the final world until the user provides the map.
-
-No asset pack should be described as imported until its files are actually present and inventoried.
+1. Use the approved EmaceArt pack as the source for architectural and prop style.
+2. Do not reintroduce KayKit Medieval Hexagon or other unapproved asset packs.
+3. Preserve original model files, textures, and included creator notices.
+4. Do not claim Studio import or runtime testing until it has actually been performed.
+5. Do not place assets into the final world until the user-approved world map and placement plan are available.
