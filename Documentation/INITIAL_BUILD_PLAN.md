@@ -1,20 +1,20 @@
 # Initial Build Plan — Medieval Open-World RPG
 
-This document is the canonical first-development brief for the separate medieval fantasy open-world RPG. It is not the Wizard Duels 1v1 project.
+This document is the canonical first-development brief for the separate medieval fantasy open-world RPG.
 
 ## Project identity and isolation
 
-- This repository is the dedicated project for the new medieval fantasy open-world RPG.
-- Do not treat the existing Wizard Duels 1v1 game or its map as the RPG starting point.
-- Do not overwrite, delete, repurpose, or publish over the Wizard Duels place, maps, scripts, repository, or publishing workflow.
+- This repository is the dedicated project for the medieval fantasy open-world RPG.
+- Treat this RPG as a completely separate experience; do not reuse an unrelated game's map, scripts, place configuration, or publishing workflow.
+- Do not overwrite, delete, repurpose, or publish over any existing unrelated Roblox place or project.
 - Create a distinct new Roblox place for this RPG. Keep its place/universe identifiers and publishing configuration separate.
 - If the available Studio/MCP workflow cannot safely create a separate place, stop and report the exact blocker. Do not improvise by replacing an existing place.
 
 ## Phase 1 — Audit and clean project setup
 
-1. Read `AGENTS.md` and all eight skills under `.agents/skills/`. Follow them as mandatory project instructions.
+1. Read `AGENTS.md` and the relevant skills under `.agents/skills/`. Follow them as mandatory project instructions.
 2. Inspect this repository, available Roblox Studio/Rustudio MCP tools, and any connected place before making changes.
-3. Confirm that the connected place is not the Wizard Duels place before editing it.
+3. Confirm that the connected place is the dedicated RPG place before editing it.
 4. Create a brand-new Roblox place for this RPG with a clean, simple baseplate.
 5. Remove only default template clutter from the new place. Do not delete unrelated content.
 6. Establish a maintainable Roblox/Luau project structure, using Rojo where appropriate and supported.
@@ -46,19 +46,16 @@ Implement functional foundations rather than decorative placeholders. Keep autho
 - Inspect sample imports for scale, pivots, collision, texture paths, and mobile rendering before any batch import.
 - Do not claim that catalogued assets have already been downloaded or imported unless that has actually happened.
 
-## World-map gate — Do not invent geography
+## World-map gate — Follow approved geography
 
-The project owner has a specific world map planned, including multiple kingdoms, but has not supplied it yet.
+Use the approved world map and current world documentation as the authority for geography.
 
-Until that map is provided:
+- Do not invent, relocate, or silently revise kingdoms, regions, settlements, roads, rivers, coastlines, borders, or landmarks.
+- Do not generate or commit a large-scale landmass layout that conflicts with the approved map.
+- Do not mass-place buildings, roads, bridges, rivers, forests, or landmarks without following the approved layout.
+- Keep temporary test geometry clearly marked as disposable and separate from the intended world layout.
 
-- Do not invent or finalize world geography.
-- Do not create random kingdoms or choose their locations.
-- Do not generate final terrain or commit to a large-scale landmass layout.
-- Do not mass-place buildings, roads, bridges, rivers, forests, or landmarks.
-- Do not make irreversible world-layout decisions.
-
-A clean baseplate, project organization, reusable systems, and other independent technical foundations may be completed while waiting for the map. Any temporary test geometry must be clearly marked as disposable and kept separate from the intended world layout.
+A clean baseplate, project organization, reusable systems, and other independent technical foundations may be completed while world-layout details are being implemented.
 
 ## Working and verification rules
 
@@ -82,4 +79,4 @@ The completion report must state:
 3. What checks and playtests were actually run and their results.
 4. What remains.
 5. Any blockers or unverified items.
-6. How the new RPG place is isolated from Wizard Duels.
+6. Confirmation that the RPG place remains separate from existing unrelated experiences.
