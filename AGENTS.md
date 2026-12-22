@@ -6,12 +6,12 @@ Build and maintain a polished, bright-medieval-fantasy Roblox open-world RPG. Th
 ## Mandatory workflow
 1. Inspect the existing game repository, relevant files, current Studio hierarchy, and available MCP tools before editing.
 2. Load only the skill(s) relevant to the task from `.agents/skills/`.
-3. Search `Assets/ASSET_CATALOG.md` and the local asset library before making a new mesh or requesting one.
-4. Write a short plan with files/systems affected, risks, and verification steps.
-5. Make the smallest coherent change. Preserve existing working systems and data schemas.
-6. Run static checks and actual Studio playtests when the tools are available. Clearly distinguish tested, statically reviewed, and unverified work.
-7. Update docs, asset manifests, and attribution when adding systems or third-party assets.
-8. For any environment/world-building task, load `.agents/skills/world-placement/SKILL.md` and follow its planning, placement-manifest, and verification gates before bulk placement.
+3. For any environment/world-building task, load BOTH `.agents/skills/world-placement/SKILL.md` and `.agents/skills/environmental-level-design/SKILL.md`. The first governs geography, placement planning, manifests, and validation; the second governs creative composition, settlement layouts, building orientation, prop grouping, environmental storytelling, and local design autonomy.
+4. Search `Assets/ASSET_CATALOG.md` and the local asset library before making a new mesh or requesting one.
+5. Write a short plan with files/systems affected, risks, and verification steps.
+6. Make the smallest coherent change. Preserve existing working systems and data schemas.
+7. Run static checks and actual Studio playtests when the tools are available. Clearly distinguish tested, statically reviewed, and unverified work.
+8. Update docs, asset manifests, and attribution when adding systems or third-party assets.
 
 ## Roblox engineering rules
 - Use Luau with `--!strict` where practical and meaningful types for public module interfaces.
