@@ -106,3 +106,12 @@ Follow approved game canon and combat tone. Do not invent weapon classes, factio
 - Combat works with the project's chosen character rig and NPC state conventions.
 - Temporary effects, connections, and hit regions are cleaned up.
 - Do not claim implementation or testing until verified in Roblox Studio and multiplayer test sessions.
+
+
+## Imported visual equipment and fictional game combat scripts
+- Follow Documentation/ROBLOX_CHARACTER_ASSET_PIPELINE.md sections 7–9. Visual equipment is not inventory ownership; a Tool is not combat authority.
+- Use Tool/Handle or a rig-specific attachment map. Verify grip orientation and offsets on the actual rig; disable cosmetic collisions where appropriate.
+- Client input belongs in a LocalScript; equipped ownership, attack eligibility, cooldowns, hit detection, health changes, and damage belong in server modules.
+- Client sends attack intent only. Server validates alive state, equipped/owned item ID, cooldown, state, range, line of sight, and target eligibility; server resolves hits and applies damage.
+- Never accept client-supplied target, damage, range, hit position, cooldown, or success. Deduplicate targets per swing and rate-limit requests.
+- Keep the system fictional, non-graphic, touch-first, and aligned with approved PvP rules. PvP remains disabled unless explicitly approved.

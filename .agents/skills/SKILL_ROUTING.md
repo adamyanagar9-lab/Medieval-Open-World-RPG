@@ -1,4 +1,4 @@
-# Codex Skill Routing — Medieval Open-World RPG
+# Codex Skill Routing â Medieval Open-World RPG
 
 This document is the operational index for all skills in `.agents/skills/`. Root `AGENTS.md` is the project-wide authority. Each skill's `SKILL.md` is the domain procedure. Read the complete selected skill; do not rely on this index as a substitute.
 
@@ -139,3 +139,18 @@ Every implementation task must report:
 - Checks not run or not possible, known risks, and unresolved assumptions.
 - Whether the result is implemented, configured, proposed, or only documented.
 - Next step.
+
+
+## 10. Character, NPC, and equipment asset pipeline
+For downloaded humanoid/NPC/equipment packs, Codex must read Documentation/ROBLOX_CHARACTER_ASSET_PIPELINE.md and select skills by task:
+
+| Task | Required skills | Additional skills when relevant |
+|---|---|---|
+| Inspect/licence/import character or equipment pack | medieval-art-and-assets, character-systems-customization | animation-world-movement, art-direction-visual-consistency, mobile-performance |
+| Rig or retarget a character | character-systems-customization, animation-world-movement, roblox-engineer | game-qa, mobile-performance |
+| Create animated civilian/merchant/guard NPCs | npc-ai-behaviour, animation-world-movement, roblox-engineer | character-systems-customization, game-qa, mobile-performance, rpg-designer |
+| Attach held equipment or implement fictional combat | combat-weapon-systems, character-systems-customization, inventory-item-management, roblox-engineer | animation-world-movement, npc-ai-behaviour, game-qa, mobile-performance |
+
+Non-negotiable character acceptance: a humanoid character is a full 3D articulated rig, not a billboard/sprite/flat plane. Verify root, joints, Humanoid/Animator, scale, pivot, textures, and real animation playback. Test locomotion, turn/stop, interaction, and obstacle navigation in Studio.
+
+Non-negotiable combat ownership: inventory owns item ownership/equip eligibility; character systems apply validated visuals; combat owns attack validation, cooldown, hit resolution, and damage; NPC AI owns NPC decisions/navigation. Clients request actions but never decide damage or hit targets. Keep PvP disabled unless approved. Follow the shared pipeline guide for import, animation, attachment, code layout, and sandbox checks.

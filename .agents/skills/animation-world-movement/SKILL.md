@@ -72,3 +72,12 @@ Make the medieval world feel inhabited and responsive without turning every obje
 - Check client/server ownership and replication cost.
 - Test with many instances, streaming enabled, and reduced-effects settings.
 - Report exactly what was implemented, what was only configured, and what remains untested in Roblox Studio or on device.
+
+
+## Downloaded character-pack integration
+- Follow Documentation/ROBLOX_CHARACTER_ASSET_PIPELINE.md sections 2–6. Inspect the exact archive and verify licence, rig, joints, root, textures, and animation files.
+- Target a fully articulated 3D character, never a billboard, sprite, or flat plane.
+- Prefer R15-compatible rigs. Keep a custom humanoid rig only after verifying joints and Animator playback in Studio; do not call an arbitrary 25/26-bone skeleton R15.
+- Build shared profiles for idle, walk, run, interaction/work, and role actions. Cache tracks, use priorities/fades, and handle missing IDs safely.
+- Drive locomotion from Humanoid movement/state. A stationary NPC must not loop walk animation.
+- Publish animations under the experience/group owner and keep real IDs in central config. Never invent IDs or claim supplied clips work without Studio testing.

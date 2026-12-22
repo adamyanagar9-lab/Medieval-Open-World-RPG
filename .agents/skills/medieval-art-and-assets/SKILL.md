@@ -28,3 +28,12 @@ Follow `Documentation/ART_DIRECTION.md` as the canonical palette and composition
 
 ## Mobile optimization
 Prefer shared atlases, reusable meshes, limited material slots, sensible LOD/distance behavior, and restrained particle counts. Check visual quality on a lower-end mobile device before bulk placement.
+
+
+## Character and equipment asset import
+- For rigged medieval characters and held-equipment models, follow Documentation/ROBLOX_CHARACTER_ASSET_PIPELINE.md.
+- Inspect archive contents and licence before import. Prefer FBX for skinned rigs; use GLB/glTF only when the current Studio importer successfully preserves required data; treat OBJ as static unless separately rigged.
+- Preserve source archives and notices. Never infer a licence from a $0 download or record a pack as present until exact files are inspected.
+- Compare character proportions, palette, texture density, and silhouette against Documentation/ART_DIRECTION.md and EmaceArt village assets.
+- Optimize mesh parts, texture sizes, material slots, collision proxies, and attachment geometry for low-end Android.
+- Update Assets/ASSET_MANIFEST.csv with exact filenames, creator, source URL, licence, pack/version, intended use, conversion notes, and separate download/import/rig/animation/Studio-test statuses.

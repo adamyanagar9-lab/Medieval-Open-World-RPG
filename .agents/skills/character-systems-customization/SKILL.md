@@ -94,3 +94,12 @@ Follow approved visual direction and game canon. Do not invent character classes
 - Character systems integrate with the existing persistence architecture.
 - Spawn locations and character designs follow approved project canon.
 - Do not claim a rig, animation, persistence flow, or customization UI is implemented or tested until verified in Roblox Studio.
+
+
+## Imported rig and equipment integration
+- Follow Documentation/ROBLOX_CHARACTER_ASSET_PIPELINE.md sections 2–5 and 7. Inspect actual skeletons; do not assume a pack's rig matches R15 because its listing says "rigged".
+- Prefer R15-compatible player rigs. Custom NPC rigs require verified root/joints/Humanoid/Animator and compatible clips; otherwise retarget or rebuild.
+- Keep animation ID maps central and role-based. Ensure idle/walk/run transitions follow actual movement, and action tracks fade/stop on interruption, death, respawn, and state change.
+- Player equipment state belongs to inventory/equipment authority; this skill applies only the validated visual. Reapply once on spawn/respawn and remove old visuals to prevent duplicates.
+- For NPC props, use a verified rig attachment map. R15 RightHand/grip attachment names must not be assumed on custom skeletons.
+- Import is not completion: verify scale, pivot, foot alignment, textures, joints, animations, collision, and multiplayer visibility in Studio.

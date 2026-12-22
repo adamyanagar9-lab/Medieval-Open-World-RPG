@@ -89,3 +89,14 @@ Before working on NPCs:
 - Distant NPCs do not consume the same resources as nearby active NPCs.
 - No character/animal asset is assumed to exist unless verified in the repository.
 - Do not claim NPC behaviour, multiplayer correctness, or mobile performance is tested unless it was actually tested in Studio.
+
+
+## Imported animated NPC characters
+- Follow Documentation/ROBLOX_CHARACTER_ASSET_PIPELINE.md sections 2–6 before using downloaded packs.
+- Confirm each NPC is a real articulated Model with valid root, joint hierarchy, Humanoid, and Animator. Do not use billboard/sprite characters.
+- Prefer R15 compatibility. For custom skeletons verify actual joints and animation compatibility; retarget or rebuild instead of assuming.
+- Map stable NPC ID to role, rig/animation profile, schedule, and destinations. Do not scatter animation IDs or attachment offsets.
+- Use Humanoid:MoveTo() and waypoint progression, not CFrame teleporting. Handle Path.Blocked, NoPath, timeouts, jump waypoints, stuck recovery, and bounded retries.
+- Connect movement state to idle/walk/run tracks. Work/interact clips play only in the matching state.
+- Keep navigation, health, role state, and interactions server-authoritative. Use distance-based simulation tiers.
+- Sandbox must prove an NPC can walk around a building, stop, turn, perform a role animation, recover from a blocked route, and replicate before roster acceptance.
