@@ -46,3 +46,60 @@ Before accepting a scene, check silhouette, scale, palette, lighting, compositio
 
 ## Completion report
 Every task report must include: summary, files changed, systems affected, tests actually run, test results, known limitations, and next step.
+
+## Skill discovery and mandatory skill routing
+
+Before starting a task, inspect the available skill directories under `.agents/skills/` and read the complete `SKILL.md` for every skill selected below. Also read its adjacent `ASSET_MANIFEST.md` whenever one exists and the task touches assets. Do not assume a skill's contents from its folder name. Skills are working instructions, not a substitute for inspecting the actual game code, assets, Studio hierarchy, or current design documents.
+
+### Always-on selection rules
+- Load `.agents/skills/roblox-engineer/SKILL.md` for implementation, architecture, Luau, networking, debugging, or integration work.
+- Load `.agents/skills/mobile-performance/SKILL.md` whenever a change can affect rendering, memory, network traffic, UI, physics, streaming, or frame time. The target includes low-end Android phones; do not optimize by guesswork.
+- Load `.agents/skills/game-qa/SKILL.md` when creating, changing, or validating gameplay systems, and define the actual tests before claiming completion.
+- Load `.agents/skills/studio-mcp-workflow/SKILL.md` when interacting with Roblox Studio through MCP.
+- Load `.agents/skills/rpg-designer/SKILL.md` when a task changes progression, player motivation, rewards, balance, game loops, or the relationship between RPG systems.
+- Load `.agents/skills/medieval-art-and-assets/SKILL.md` whenever choosing, importing, modifying, or replacing visual assets.
+
+### World, map, and environment
+For every task that changes the world, map, terrain, settlement placement, or environmental composition, load all three original mandatory world skills listed in the Mandatory workflow section. Then add the relevant specialist skills:
+- `.agents/skills/world-generation/SKILL.md` — world-scale generation, region structure, map authority, biome distribution, and large-scale geography.
+- `.agents/skills/terrain-engineering/SKILL.md` — Roblox Terrain construction, landform shaping, terrain materials, and hybrid terrain/mesh boundaries.
+- `.agents/skills/water-systems/SKILL.md` — rivers, lakes, marshes, waterfalls, shorelines, and waterfront systems.
+- `.agents/skills/vegetation-ecology/SKILL.md` — vegetation selection, forest structure, density, ecological transitions, and ground cover.
+- `.agents/skills/medieval-architecture/SKILL.md` — buildings, settlement structures, house modules, town structures, and architectural prop use.
+- `.agents/skills/roads-infrastructure/SKILL.md` — roads, paths, fences, walls, gates, steps, piers, and connectivity.
+- `.agents/skills/village-life-economy/SKILL.md` — village services, work areas, storage props, market context, and settlement activity. Load it for settlement/economy design, not for unrelated terrain work.
+- `.agents/skills/world-builder/SKILL.md` — broad world-building coordination when the task spans multiple world disciplines.
+
+### Gameplay and player systems
+Load the specialist skill(s) matching the feature, plus the always-on implementation/QA skills above:
+- `.agents/skills/npc-ai-behaviour/SKILL.md` — NPC state, navigation, schedules, interactions, dialogue, and civilian/merchant/guard behavior.
+- `.agents/skills/character-systems-customization/SKILL.md` — player character lifecycle, appearance, customization, equipment visuals, and character persistence.
+- `.agents/skills/combat-weapon-systems/SKILL.md` — combat architecture, weapon definitions, attack input, server validation, damage/defence, and combat feedback.
+- `.agents/skills/inventory-item-management/SKILL.md` — item definitions, inventory data, stacks, pickups, drops, storage, equipment slots, inventory UI, and inventory persistence.
+- `.agents/skills/village-life-economy/SKILL.md` — currency, shops, stock, purchases, selling, rewards, and village economic loops; combine with inventory skill when transactions grant or consume items.
+- Combine character + inventory + combat skills when a feature crosses equipment ownership, appearance, and combat behavior. Preserve one authoritative owner for each state.
+
+### Task-to-skill combinations
+- New region or world map: world-generation + all three original world skills; add terrain, water, vegetation, architecture, and roads specialists according to the actual work.
+- Terrain/river/forest work: all three original world skills + terrain-engineering; add water-systems and/or vegetation-ecology as applicable.
+- Village/town/city build: all three original world skills + medieval-architecture + roads-infrastructure + vegetation-ecology; add village-life-economy and NPC behavior if services or activity are included.
+- NPC feature: npc-ai-behaviour + roblox-engineer + game-qa + mobile-performance; add village-life-economy or combat only if those systems are affected.
+- Inventory, loot, or storage feature: inventory-item-management + roblox-engineer + game-qa + mobile-performance; add village-life-economy for shop/economy transactions.
+- Character/equipment feature: character-systems-customization + inventory-item-management; add combat-weapon-systems when combat equipment or combat state is affected.
+- Combat feature: combat-weapon-systems + character-systems-customization when animations/rigs are involved; add inventory-item-management when owned/equipped items are involved.
+- Cross-system feature: read every directly affected specialist skill. Do not omit a relevant skill just to minimize reading.
+
+### Asset evidence and limitations
+- Treat each `ASSET_MANIFEST.md` as an evidence list, not proof that a model is imported, correctly scaled, rigged, animated, textured, or ready for gameplay.
+- Distinguish verified assets, contextual props, Roblox-native implementations, and missing assets. Never present a barrel, basket, bowl, or other prop as an inventory-ready item without validating its intended role and Studio import.
+- Search the actual archives/catalog and record exact filenames. Never invent filenames or silently substitute a similar model.
+- Do not import both GLB and FBX duplicates of the same model into the live place without a documented reason.
+- The world map and approved geography documents are authoritative. Do not invent region boundaries, road routes, river courses, settlement locations, or landmarks. Treat provisional names/statuses as provisional unless confirmed by the approved map/docs.
+- The chosen terrain architecture is hybrid: Roblox Terrain for broad natural landforms and water; custom meshes selectively for distinctive authored features and landmarks. Follow the terrain engineering skill and `Documentation/World/HYBRID_TERRAIN_IMPLEMENTATION.md`.
+
+### Skill execution discipline
+1. State which skills you loaded and why in the task plan. Keep the list concise but complete.
+2. Follow their constraints together; if two skills appear to conflict, preserve project-level rules and existing architecture, explain the conflict, and choose the smallest safe integration.
+3. Do not mechanically apply every skill to every task. Use the routing above and load additional skills when the task crosses boundaries.
+4. Skills do not authorize broad redesigns, asset generation, destructive changes, or changes to approved geography. Follow the user's requested scope and existing approval gates.
+5. When a task is complete, report which skills were used, files changed, systems affected, checks/tests actually run, unverified areas, and the next step.
