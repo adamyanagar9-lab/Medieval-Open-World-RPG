@@ -1,3 +1,8 @@
+---
+name: roads-infrastructure
+description: Use when planning or building approved roads, paths, bridges, crossings, gates, docks, piers, and connected route infrastructure.
+---
+
 # Roads & Infrastructure
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: village-life-economy
+description: Use when composing medieval village markets, homes, work areas, storage spaces, and settlement activity zones; use gameplay specialists for actual transactions.
+---
+
 # Village Life & Economy
 
 ## Purpose

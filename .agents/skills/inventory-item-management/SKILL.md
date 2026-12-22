@@ -1,3 +1,8 @@
+---
+name: inventory-item-management
+description: Use when implementing or changing item definitions, player inventory, stacks, pickups, drops, storage, equipment transactions, or inventory persistence.
+---
+
 # Inventory & Item Management
 
 ## Purpose

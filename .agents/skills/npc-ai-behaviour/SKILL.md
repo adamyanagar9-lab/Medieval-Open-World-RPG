@@ -1,3 +1,8 @@
+---
+name: npc-ai-behaviour
+description: Use when implementing or changing NPC state machines, schedules, navigation, dialogue interactions, civilian, merchant, or guard behavior.
+---
+
 # NPC AI & Behaviour
 
 ## Purpose

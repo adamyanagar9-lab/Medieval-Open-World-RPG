@@ -1,3 +1,8 @@
+---
+name: character-systems-customization
+description: Use when changing player join, spawn, respawn, appearance customization, rig setup, character persistence, or equipment visuals.
+---
+
 # Character Systems & Customization
 
 ## Purpose

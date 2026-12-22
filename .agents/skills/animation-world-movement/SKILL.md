@@ -1,3 +1,8 @@
+---
+name: animation-world-movement
+description: Use when implementing or changing Roblox character or NPC animation playback, foliage sway, wind response, water motion, fire, smoke, flags, or other ambient world movement.
+---
+
 # Animation & World Movement
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: combat-weapon-systems
+description: Use when implementing or changing Roblox combat input, weapon definitions, hit validation, damage, blocking, cooldowns, or combat feedback.
+---
+
 # Combat & Weapon Systems
 
 ## Purpose

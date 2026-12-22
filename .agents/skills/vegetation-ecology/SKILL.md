@@ -1,3 +1,8 @@
+---
+name: vegetation-ecology
+description: Use when planning or implementing biome-specific trees, shrubs, grass, wetland plants, forest edges, vegetation density, and ecological transitions.
+---
+
 # Vegetation & Forest Ecology
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: ui-polish-visual-feedback
+description: Use when designing, implementing, or auditing Roblox HUDs, menus, inventory presentation, dialogue, shop interfaces, settings, and responsive UI feedback.
+---
+
 # UI Polish & Visual Feedback
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: water-systems
+description: Use when planning, building, or validating approved Roblox rivers, lakes, marshes, shorelines, waterfalls, and water crossings.
+---
+
 # Water Systems
 
 ## Purpose
