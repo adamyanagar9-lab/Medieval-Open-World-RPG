@@ -1,12 +1,15 @@
 # Agent Instructions — Medieval World
 
-## Mission
+## Massion
 Build and maintain a polished, bright-medieval-fantasy Roblox open-world RPG. The game should feel cohesive, explorable, readable on mobile, and reliable in multiplayer.
 
 ## Mandatory workflow
 1. Inspect the existing game repository, relevant files, current Studio hierarchy, and available MCP tools before editing.
 2. Load only the skill(s) relevant to the task from `.agents/skills/`.
-3. For any environment/world-building task, load BOTH `.agents/skills/world-placement/SKILL.md` and `.agents/skills/environmental-level-design/SKILL.md`. The first governs geography, placement planning, manifests, and validation; the second governs creative composition, settlement layouts, building orientation, prop grouping, environmental storytelling, and local design autonomy.
+3. For any environment/world-building task, load ALL THREE:
+   - `.agents/skills/world-placement/SKILL.md` for geography, placement planning, manifests, and validation.
+   - `.agents/skills/environmental-level-design/SKILL.md` for creative composition, settlement layouts, building orientation, prop grouping, environmental storytelling, and local design autonomy.
+   - `.agents/skills/world-environment-craft/SKILL.md` for the construction and ecological placement of terrain features, landforms, water, vegetation, reefs, and biome transitions.
 4. Search `Assets/ASSET_CATALOG.md` and the local asset library before making a new mesh or requesting one.
 5. Write a short plan with files/systems affected, risks, and verification steps.
 6. Make the smallest coherent change. Preserve existing working systems and data schemas.
