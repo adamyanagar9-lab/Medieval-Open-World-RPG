@@ -1,68 +1,71 @@
 #!/usr/bin/env python3
-"""Extract the approved sandbox character and equipment files from committed source ZIPs.
+"""Extract every root-level model/source ZIP in this repository for local Codex use.
 
-Extracted model files are local working copies and are intentionally git-ignored.
+All extracted files go under Assets/Imported/LocalOnly/AllArchives/ and are
+git-ignored. Source ZIPs and their licence/attribution notices remain canonical.
 Run from the repository root: python Tools/extract_sandbox_assets.py
 """
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
+import stat
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "Assets" / "Imported" / "LocalOnly" / "Sandbox"
-SOURCES = {
-    "characters": {
-        "archive": ROOT / "LowPolyMedievalKingdomKit_FreeSampler_v1.0.1.zip",
-        "prefix": "LowPolyMedievalKingdomKit_FreeSampler_v1.0.1/",
-        "files": [
-            "models/swordsman_2.fbx", "models/archer_2.fbx", "models/peasant_woman.fbx",
-            "preview/swordsman_2.png", "preview/archer_2.png", "preview/peasant_woman.png",
-            "README.txt", "LICENSE.txt",
-        ],
-    },
-    "equipment": {
-        "archive": ROOT / "LowPolyMedievalStarter_v1.0.0_FULL.zip",
-        "prefix": "LowPolyMedievalStarter/",
-        "files": [
-            "FBX/Weapons/SM_LPMS_Sword.fbx", "FBX/Weapons/SM_LPMS_Mace.fbx",
-            "FBX/Weapons/SM_LPMS_BattleAxe.fbx", "FBX/Shields/SM_LPMS_RoundShield.fbx",
-            "FBX/Shields/SM_LPMS_KiteShield.fbx", "Textures/T_LPMS_Palette.png",
-            "Previews/Sword.png", "Previews/Mace.png", "Previews/BattleAxe.png",
-            "Previews/RoundShield.png", "Previews/KiteShield.png",
-            "README.txt", "LICENSE.txt", "CREDITS.txt",
-        ],
-    },
-}
+OUT = ROOT / "Assets" / "Imported" / "LocalOnly" / "AllArchives"
+EXCLUDED_DIRS = {".git", ".github", ".venv", "node_modules"}
 
-def safe_target(base: Path, relative: str) -> Path:
-    rel = PurePosixPath(relative)
-    if rel.is_absolute() or ".." in rel.parts:
-        raise ValueError(f"Unsafe archive path: {relative}")
+def safe_destination(base: Path, member: str) -> Path:
+    rel = PurePosixPath(member)
+    if rel.is_absolute() or not rel.parts or any(p in ("", ".", "..") for p in rel.parts):
+        raise ValueError(f"Unsafe ZIP path: {member!r}")
     target = base.joinpath(*rel.parts)
-    if base.resolve() not in target.resolve().parents:
-        raise ValueError(f"Archive path escapes output directory: {relative}")
+    if base.resolve() not in target.resolve().parents and target.resolve() != base.resolve():
+        raise ValueError(f"ZIP path escapes destination: {member!r}")
     return target
 
 def main() -> int:
-    total = 0
-    for group, spec in SOURCES.items():
-        archive = spec["archive"]
-        if not archive.is_file():
-            raise FileNotFoundError(f"Required source archive missing: {archive}")
+    archives = sorted(
+        p for p in ROOT.glob("*.zip")
+        if p.is_file() and not any(part in EXCLUDED_DIRS for part in p.parts)
+    )
+    if not archives:
+        raise FileNotFoundError("No root-level ZIP archives found.")
+    total_files = total_bytes = 0
+    report = []
+    for archive in archives:
+        destination = OUT / archive.stem
+        destination.mkdir(parents=True, exist_ok=True)
+        files = bytes_written = skipped = 0
         with ZipFile(archive) as zf:
-            names = set(zf.namelist())
-            dest = OUT / group
-            for rel in spec["files"]:
-                member = spec["prefix"] + rel
-                if member not in names:
-                    raise FileNotFoundError(f"Expected entry missing from {archive.name}: {member}")
-                target = safe_target(dest, rel)
+            for info in zf.infolist():
+                if info.is_dir():
+                    continue
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode):
+                    skipped += 1
+                    print(f"[SKIP symlink] {archive.name}: {info.filename}")
+                    continue
+                target = safe_destination(destination, info.filename)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(zf.read(member))
-                print(f"[{group}] {rel}")
-                total += 1
-    print(f"\nExtracted {total} verified archive entries to: {OUT}")
-    print("These are local working copies; do not commit or redistribute them.")
-    print("Character FBX files contain the source animation clips listed in the pack README.")
+                data = zf.read(info)
+                target.write_bytes(data)
+                files += 1
+                bytes_written += len(data)
+        total_files += files
+        total_bytes += bytes_written
+        report.append(f"{archive.name}: {files} files, {bytes_written:,} bytes, {skipped} symlinks skipped")
+        print(f"[EXTRACTED] {report[-1]} -> {destination.relative_to(ROOT)}")
+    report_path = OUT / "EXTRACTION_REPORT.txt"
+    report_path.write_text(
+        "Local extraction report\n"
+        "Source archives remain in repository root. Extracted copies are git-ignored.\n"
+        "Do not redistribute extracted third-party assets; follow each included licence.\n\n"
+        + "\n".join(report)
+        + f"\n\nTOTAL: {len(archives)} archives, {total_files} files, {total_bytes:,} bytes\n",
+        encoding="utf-8",
+    )
+    print(f"\nTOTAL: {len(archives)} archives, {total_files} files, {total_bytes:,} bytes")
+    print(f"Report: {report_path.relative_to(ROOT)}")
+    print("Do not import duplicate FBX/GLB versions of the same asset; inspect and select the best Roblox-compatible source.")
     return 0
 
 if __name__ == "__main__":
